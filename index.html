@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>mcgen — mcgen.xyz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">mc</div>
+        <div class="title">
+          <div class="name">mcgen</div>
+          <div class="sub">mcgen.xyz</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn" id="homeBtn">Home</button>
+        <button class="nav-btn alt" id="earnBtn">Earn Tokens</button>
+        <button class="nav-btn alt" id="shopBtn">Shop</button>
+        <button class="nav-btn alt" id="adminBtn">Admin</button>
+      </nav>
+    </header>
+
+    <main id="homePage">
+      <!-- top 3 fields (visually prominent) -->
+      <section class="hero-grid">
+        <article class="field-card" data-field="A">
+          <img src="img/fieldA.jpg" alt="Field A image">
+          <div class="field-info">
+            <h3>Field A</h3>
+            <p class="muted">Minecraft Premium Account — 30 tokens</p>
+          </div>
+        </article>
+
+        <article class="field-card" data-field="B">
+          <img src="img/fieldB.jpg" alt="Field B image">
+          <div class="field-info">
+            <h3>Field B</h3>
+            <p class="muted">MC Non Full Access Accounts — click to choose length</p>
+          </div>
+        </article>
+
+        <article class="field-card" data-field="C">
+          <img src="img/fieldC.png" alt="Field C image">
+          <div class="field-info">
+            <h3>Field C</h3>
+            <p class="muted">MCFA (Full Access Accounts) — 3995 tokens</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- generator area -->
+      <section class="controls card">
+        <div class="row">
+          <div>
+            <label class="lbl">Selected</label>
+            <div id="selectedLabel" class="selected">None</div>
+          </div>
+
+          <div class="creds">
+            <label class="lbl">Email</label>
+            <input id="emailOut" readonly placeholder="generated@example.com" />
+          </div>
+
+          <div class="creds">
+            <label class="lbl">Password</label>
+            <input id="passOut" readonly placeholder="••••••••" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <div class="small">Your tokens: <strong id="tokenBalance">0</strong></div>
+          <div class="btns">
+            <button class="btn primary" id="generateBtn">Generate</button>
+            <button class="btn ghost" id="regenerateBtn">Regenerate</button>
+            <button class="btn ghost" id="copyBtn">Copy creds</button>
+          </div>
+          <div class="status">Status: <span id="statusBadge" class="badge">Available</span></div>
+        </div>
+      </section>
+
+      <!-- Field B options -->
+      <section class="card small-access">
+        <h4>Field B Options</h4>
+        <div class="bopts">
+          <button class="opt" data-bopt="1">1 Day Access — 195 tokens</button>
+          <button class="opt" data-bopt="2">1 Week Access — 495 tokens</button>
+          <button class="opt" data-bopt="3">1 Month Access — 795 tokens</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Earn Tokens page (hidden by default) -->
+    <section id="earnPage" class="hidden card">
+      <h3>Earn Tokens</h3>
+      <p class="small">Click the link-shortener sites up to 10 times/day. Each valid click rewards 2–7 tokens with an animation.</p>
+      <div id="linksList" class="links-list"></div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shopPage" class="hidden card">
+      <h3>Shop</h3>
+      <p class="small">4000 tokens — ₹1050 (mock). External store: <a href="https://mcgenstore.mysellauth.com/" target="_blank">mcgen store</a></p>
+      <div class="shop-actions">
+        <button class="btn primary" data-buy="4000">Buy 4000</button>
+      </div>
+    </section>
+
+    <!-- Admin -->
+    <section id="adminPage" class="hidden card">
+      <div id="adminLogin">
+        <h3>Admin Login</h3>
+        <input id="adminUser" placeholder="username" />
+        <input id="adminPass" placeholder="password" type="password" />
+        <div class="admin-actions">
+          <button class="btn primary" id="adminLoginBtn">Login</button>
+          <small class="muted">example: admin / Adm1n!X9qV4rT7$z</small>
+        </div>
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <h3>Admin Panel</h3>
+        <div>Logged in as <strong id="adminName">admin</strong> <button class="btn ghost" id="adminLogout">Logout</button></div>
+        <h4>Users</h4>
+        <table id="usersTable" class="table"><thead><tr><th>User</th><th>Tokens</th><th>Clicks</th></tr></thead><tbody></tbody></table>
+        <h4>Edit Earn Links</h4>
+        <textarea id="editLinks" rows="6" style="width:100%"></textarea>
+        <div style="margin-top:8px"><button class="btn primary" id="saveLinks">Save Links</button></div>
+      </div>
+    </section>
+
+    <div id="tokenPop" class="token-pop"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<!-- Creeper Image -->
+<img id="creeper" src="img/creeper.png" alt="Creeper">
+
+<!-- Night/Day Button -->
+<button id="toggle-mode">🌙 Night Mode</button>
+
+<!-- Bees -->
+<img class="bee" src="img/bee.png" alt="Bee">
+<img class="bee" src="img/bee.png" alt="Bee">
